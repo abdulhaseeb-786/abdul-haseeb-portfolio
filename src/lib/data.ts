@@ -1,15 +1,104 @@
+export function getSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   name: "Abdul Haseeb Ahmed",
   title: "Abdul Haseeb Ahmed | AI Engineer & Software Developer",
   description:
-    "Professional engineering portfolio showcasing projects, research, technical skills, and engineering growth in AI, software engineering, and systems programming.",
-  url: "https://abdulhaseebahmed.dev",
-  github: "https://github.com/abdulhaseebahmed",
-  email: "abdulhaseeb@example.com",
+    "BS Artificial Intelligence student at FAST-NUCES building intelligent systems across AI, software engineering, and research — from conversational AI and computer vision to graph contrastive learning and efficient fine-tuning.",
+  github: "https://github.com/AbdulHaseebGH",
+  email: "abdulhaseebahmed0786@gmail.com",
+  phone: "+92 314 4057860",
+  location: "Islamabad, Pakistan",
   identity: ["Artificial Intelligence", "Software Engineering", "Research"],
   summary:
-    "Engineering student and developer building intelligent systems at the intersection of AI, software, and research. Passionate about solving complex problems through clean code, rigorous experimentation, and continuous learning.",
+    "BS Artificial Intelligence student at FAST-NUCES (CGPA 3.59) building intelligent systems at the intersection of AI, software, and research. Experienced in LLMs, computer vision, NLP, and parallel computing — with a track record of Dean's Honor List recognition and competitive programming achievements.",
 };
+
+export interface Education {
+  institution: string;
+  degree: string;
+  period: string;
+  cgpa: string;
+  coursework: string[];
+}
+
+export const education: Education = {
+  institution: "FAST – National University of Computer and Emerging Sciences, Islamabad",
+  degree: "BS Artificial Intelligence",
+  period: "2023 – Present",
+  cgpa: "3.59 / 4.00",
+  coursework: [
+    "Machine Learning",
+    "Deep Learning",
+    "Computer Vision",
+    "Natural Language Processing",
+    "Operating Systems",
+    "Data Structures & Algorithms",
+    "Parallel & Distributed Computing",
+  ],
+};
+
+export interface Achievement {
+  title: string;
+  detail?: string;
+}
+
+export const achievements: Achievement[] = [
+  { title: "Dean's Honor List", detail: "3 times" },
+  { title: "2nd Runner-Up", detail: "Comppec Programming Competition (NUST)" },
+  { title: "4th Position", detail: "CUST Speed Programming Competition" },
+  { title: "Project Execution", detail: "FAST AI Society" },
+];
+
+export interface ResumeVariant {
+  id: string;
+  title: string;
+  description: string;
+  file: string;
+  focus: string;
+}
+
+export const resumeVariants: ResumeVariant[] = [
+  {
+    id: "engg",
+    title: "Engineering Resume",
+    description:
+      "Software engineering focus — full-stack development, systems programming, and project execution.",
+    file: "/resumes/engg-resume.pdf",
+    focus: "Software Engineering",
+  },
+  {
+    id: "ai",
+    title: "AI Resume",
+    description:
+      "AI/ML focus — deep learning, NLP, computer vision, LLMs, and applied AI projects.",
+    file: "/resumes/ai-resume.pdf",
+    focus: "Artificial Intelligence",
+  },
+  {
+    id: "research",
+    title: "Research Resume",
+    description:
+      "Research focus — PEFT, graph contrastive learning, parallel computing, and publications.",
+    file: "/resumes/research-resume.pdf",
+    focus: "Research",
+  },
+];
+
+export const stats = [
+  { label: "CGPA", value: "3.59" },
+  { label: "Projects", value: "16+" },
+  { label: "Research", value: "3" },
+  { label: "Dean's List", value: "3×" },
+];
 
 export type ProjectCategory =
   | "AI/ML"
@@ -26,6 +115,7 @@ export interface Project {
   tags: string[];
   year: number;
   featured?: boolean;
+  highlight?: string;
 }
 
 export const projects: Project[] = [
@@ -33,69 +123,72 @@ export const projects: Project[] = [
     slug: "restaurant-intelligence-platform",
     title: "Restaurant Intelligence Platform",
     description:
-      "Full-stack platform leveraging conversational AI and data analytics to optimize restaurant operations, customer engagement, and business intelligence.",
+      "End-to-end restaurant analytics platform scraping UK-based restaurant data, reviews, and ratings. Built backend modules for sentiment analysis, statistics generation, and AI-powered recommendation workflows.",
     category: "AI/ML",
-    tags: ["Python", "FastAPI", "LLMs", "RAG", "React"],
+    tags: ["Python", "Selenium", "FastAPI", "NLP", "Sentiment Analysis"],
     year: 2025,
     featured: true,
   },
   {
     slug: "conversational-ai-assistant",
-    title: "Conversational AI Assistant",
+    title: "Multimodal Conversational AI Assistant",
     description:
-      "Intelligent conversational agent with context-aware responses, designed for natural language understanding and multi-turn dialogue management.",
+      "Full-stack conversational assistant supporting text and voice interactions. Integrated speech processing, LLM-based response generation, and real-time communication via FastAPI backend and React frontend.",
     category: "AI/ML",
-    tags: ["Python", "Transformers", "LLMs", "FastAPI"],
+    tags: ["FastAPI", "React", "LLMs", "Speech Processing"],
     year: 2025,
     featured: true,
+    highlight: "Text + Voice",
   },
   {
     slug: "street-fighter-ai",
-    title: "Street Fighter AI",
+    title: "Street Fighter AI Agent",
     description:
-      "Reinforcement learning agent trained to play Street Fighter using deep Q-learning and neural network policy optimization.",
+      "Real-time gameplay automation system capturing live game state and generating AI-based responses for Street Fighter using computer vision and policy optimization.",
     category: "AI/ML",
-    tags: ["Python", "PyTorch", "Reinforcement Learning"],
+    tags: ["Python", "Computer Vision", "Reinforcement Learning"],
     year: 2025,
     featured: true,
   },
   {
     slug: "resume-retrieval-system",
-    title: "Resume Retrieval System",
+    title: "Semantic Resume Retrieval System",
     description:
-      "Semantic search system for resume parsing and retrieval using Sentence-BERT embeddings and vector similarity matching.",
+      "NLP-based resume parsing and candidate ranking system. Extracts structured candidate information and ranks resumes against recruiter-defined search queries.",
     category: "AI/ML",
-    tags: ["Python", "Sentence-BERT", "RAG", "NLP"],
+    tags: ["Python", "NLP", "Information Retrieval", "Sentence-BERT"],
     year: 2025,
     featured: true,
   },
   {
     slug: "yolov11-lite",
-    title: "YOLOv11-Lite",
+    title: "YOLOv11-Lite Wildlife Detection",
     description:
-      "Lightweight object detection model optimized for edge deployment with reduced parameters while maintaining detection accuracy.",
+      "Lightweight YOLOv11 architecture for UAV-based wildlife detection with Ghost-ELAN, DWCBS, CA-SimAM attention, and DySample modules.",
     category: "AI/ML",
-    tags: ["Python", "PyTorch", "YOLO", "OpenCV", "CUDA"],
+    tags: ["PyTorch", "YOLO", "OpenCV", "CUDA"],
     year: 2026,
     featured: true,
+    highlight: "92.83% mAP@0.5 · ~16 MB",
   },
   {
     slug: "hybrid-peft",
     title: "Hybrid PEFT",
     description:
-      "Hybrid parameter-efficient fine-tuning approach combining LoRA and BitFit techniques for efficient LLM adaptation.",
+      "Combined LoRA and BitFit for parameter-efficient fine-tuning of DistilBERT on AG News classification — training only 792K parameters while 98.82% remain frozen.",
     category: "Research",
-    tags: ["Python", "PyTorch", "LoRA", "BitFit", "Transformers"],
+    tags: ["PyTorch", "LoRA", "BitFit", "Transformers"],
     year: 2026,
     featured: true,
+    highlight: "93.92% accuracy",
   },
   {
     slug: "tecogcl",
     title: "TECoGCL",
     description:
-      "Temporal Edge-aware Graph Contrastive Learning framework for representation learning on dynamic graph structures.",
+      "Text-Enhanced Graph Contrastive Learning extending CoGCL by integrating Sentence-BERT semantic embeddings with graph-based collaborative filtering through cross-modal contrastive learning.",
     category: "Research",
-    tags: ["Python", "PyTorch", "Graph Neural Networks"],
+    tags: ["PyTorch", "Graph Neural Networks", "Sentence-BERT"],
     year: 2026,
     featured: true,
   },
@@ -164,21 +257,21 @@ export const projects: Project[] = [
   },
   {
     slug: "pathfinding-visualizer",
-    title: "Pathfinding Visualizer",
+    title: "Pathfinding Algorithm Visualizer",
     description:
-      "Interactive visualization tool comparing A*, Dijkstra, and BFS pathfinding algorithms on customizable grid maps.",
+      "Interactive Streamlit tool implementing BFS, DFS, Dijkstra, and A* with customizable environments for demonstrating graph search and shortest-path algorithms.",
     category: "Web",
-    tags: ["JavaScript", "React", "Algorithms"],
-    year: 2024,
+    tags: ["Python", "Streamlit", "Algorithms"],
+    year: 2025,
   },
   {
     slug: "ontology-query-engine",
-    title: "Ontology Query Engine",
+    title: "Ontology Query System",
     description:
-      "Semantic query engine for ontology-based knowledge graphs, supporting SPARQL-like queries and inference reasoning.",
+      "Designed domain ontologies from online resources and implemented semantic querying over structured knowledge bases using OWL and RDF.",
     category: "Research",
-    tags: ["Python", "Ontologies", "Semantic Web"],
-    year: 2024,
+    tags: ["Python", "OWL", "RDF", "Semantic Web"],
+    year: 2025,
   },
 ];
 
@@ -189,35 +282,42 @@ export interface ResearchItem {
   tags: string[];
   year: number;
   status: "Published" | "In Progress" | "Preprint";
+  institution: string;
+  highlight?: string;
 }
 
 export const research: ResearchItem[] = [
   {
     slug: "hybrid-peft",
-    title: "Hybrid Parameter-Efficient Fine-Tuning for Large Language Models",
+    title: "Hybrid PEFT: LoRA + BitFit for Efficient Transformer Fine-Tuning",
     description:
-      "A novel hybrid approach combining LoRA and BitFit for efficient adaptation of large language models with minimal parameter overhead.",
-    tags: ["LoRA", "BitFit", "LLMs", "PEFT"],
+      "Proposed Hybrid PEFT combining LoRA with BitFit bias adaptation for efficient fine-tuning of DistilBERT. Achieved 93.92% accuracy on AG News while training only 792K parameters (98.82% frozen), closely matching full fine-tuning performance.",
+    tags: ["LoRA", "BitFit", "LLMs", "PEFT", "DistilBERT"],
     year: 2026,
     status: "In Progress",
+    institution: "FAST-NUCES",
+    highlight: "93.92% accuracy · 792K params trained",
   },
   {
     slug: "tecogcl",
-    title: "TECoGCL: Temporal Edge-aware Graph Contrastive Learning",
+    title: "TECoGCL: Text-Enhanced Graph Contrastive Learning for Recommendation",
     description:
-      "Framework for learning robust node representations on temporal graphs using edge-aware contrastive objectives.",
-    tags: ["Graph Neural Networks", "Contrastive Learning", "Temporal Graphs"],
+      "Extended CoGCL by integrating Sentence-BERT semantic embeddings with graph-based collaborative filtering through cross-modal contrastive learning. Benchmarked parallel implementations using CUDA, OpenMP, MPI, and OpenCL.",
+    tags: ["Graph Neural Networks", "Contrastive Learning", "Sentence-BERT", "Parallel Computing"],
     year: 2026,
     status: "In Progress",
+    institution: "FAST-NUCES",
   },
   {
     slug: "yolov11-lite",
-    title: "YOLOv11-Lite: Efficient Object Detection for Edge Devices",
+    title: "YOLOv11-Lite for UAV Wildlife Detection",
     description:
-      "Lightweight variant of YOLOv11 optimized for real-time inference on resource-constrained edge hardware.",
-    tags: ["Computer Vision", "YOLO", "Edge AI"],
+      "Designed a lightweight YOLOv11 architecture with Ghost-ELAN, DWCBS, CA-SimAM attention, and DySample modules. Achieved 92.83% mAP@0.5 on the WAID dataset with an approximately 16 MB model suitable for UAV deployment.",
+    tags: ["Computer Vision", "YOLO", "Edge AI", "UAV"],
     year: 2026,
     status: "In Progress",
+    institution: "FAST-NUCES",
+    highlight: "92.83% mAP@0.5 · ~16 MB model",
   },
   {
     slug: "urdu-story-generation",
@@ -227,15 +327,17 @@ export const research: ResearchItem[] = [
     tags: ["NLP", "Low-Resource Languages", "LLMs"],
     year: 2025,
     status: "In Progress",
+    institution: "FAST-NUCES",
   },
   {
     slug: "ontology-query-engine",
     title: "Semantic Query Engine for Ontology-Based Knowledge Graphs",
     description:
-      "Design and implementation of a query engine supporting semantic reasoning over structured ontology knowledge bases.",
-    tags: ["Ontologies", "Semantic Web", "Knowledge Graphs"],
-    year: 2024,
+      "Designed domain ontologies from online resources and implemented semantic querying over structured knowledge bases using OWL and RDF.",
+    tags: ["Ontologies", "OWL", "RDF", "Semantic Web"],
+    year: 2025,
     status: "Preprint",
+    institution: "FAST-NUCES",
   },
 ];
 
@@ -280,18 +382,19 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: "AI Engineering",
+    name: "AI / Machine Learning",
     skills: [
       "PyTorch",
       "TensorFlow",
-      "Transformers",
-      "LoRA",
-      "BitFit",
-      "Sentence-BERT",
-      "LLMs",
-      "RAG",
+      "Scikit-learn",
+      "HuggingFace Transformers",
       "OpenCV",
       "YOLO",
+      "LoRA",
+      "BitFit",
+      "LLMs",
+      "Sentence-BERT",
+      "RAG",
     ],
   },
   {
@@ -300,16 +403,16 @@ export const skillCategories: SkillCategory[] = [
       "Next.js",
       "TypeScript",
       "React",
-      "Node.js",
-      "Express",
       "FastAPI",
+      "Flask",
+      "Node.js",
       "Tailwind CSS",
       "Docker",
       "GitHub Actions",
     ],
   },
   {
-    name: "Systems Programming",
+    name: "Systems & Parallel Computing",
     skills: ["C", "C++", "Assembly", "Linux", "CUDA", "MPI", "OpenMP", "OpenCL"],
   },
   {
@@ -321,7 +424,8 @@ export const skillCategories: SkillCategory[] = [
       "BeautifulSoup",
       "Git",
       "GitHub",
-      "Vercel",
+      "Postman",
+      "Streamlit",
     ],
   },
 ];
@@ -332,8 +436,4 @@ export const navLinks = [
   { href: "/research", label: "Research" },
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
-];
-
-export const externalLinks = [
-  { href: siteConfig.github, label: "GitHub", external: true },
 ];

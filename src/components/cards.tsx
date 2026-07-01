@@ -18,11 +18,16 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
-          <div className="mb-2 flex items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
               {project.category}
             </span>
             <span className="text-xs text-muted-foreground">{project.year}</span>
+            {project.highlight && (
+              <span className="rounded-full bg-green-500/10 px-2.5 py-0.5 text-xs font-medium text-green-400">
+                {project.highlight}
+              </span>
+            )}
           </div>
           <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
             {project.title}
@@ -53,6 +58,8 @@ interface ResearchCardProps {
   tags: string[];
   year: number;
   status: string;
+  institution?: string;
+  highlight?: string;
 }
 
 export function ResearchCard({
@@ -61,10 +68,12 @@ export function ResearchCard({
   tags,
   year,
   status,
+  institution,
+  highlight,
 }: ResearchCardProps) {
   return (
     <article className="group rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-accent/50">
-      <div className="mb-3 flex items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
         <span
           className={cn(
             "rounded-full px-2.5 py-0.5 text-xs font-medium",
@@ -77,7 +86,15 @@ export function ResearchCard({
         >
           {status}
         </span>
+        {institution && (
+          <span className="text-xs text-muted-foreground">{institution}</span>
+        )}
         <span className="text-xs text-muted-foreground">{year}</span>
+        {highlight && (
+          <span className="rounded-full bg-green-500/10 px-2.5 py-0.5 text-xs font-medium text-green-400">
+            {highlight}
+          </span>
+        )}
       </div>
       <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
         {title}
@@ -119,16 +136,22 @@ export function ButtonLink({
       : "border border-border bg-transparent text-foreground hover:border-accent/50 hover:text-accent"
   );
 
-  if (external) {
+  const isExternal =
+    external ||
+    href.startsWith("http") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:");
+
+  if (isExternal) {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
         className={classes}
       >
         {children}
-        <ArrowUpRight className="h-4 w-4" />
+        {href.startsWith("http") && <ArrowUpRight className="h-4 w-4" />}
       </a>
     );
   }

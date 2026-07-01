@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Github, Mail, MessageSquare } from "lucide-react";
+import { Github, Mail, MessageSquare, Phone } from "lucide-react";
 import { FadeIn, SectionHeading } from "@/components/motion";
 import { ButtonLink } from "@/components/cards";
 import { siteConfig } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Abdul Haseeb Ahmed for collaborations, opportunities, or inquiries.",
+  description:
+    "Get in touch with Abdul Haseeb Ahmed for collaborations, research opportunities, or engineering roles.",
 };
 
 const contactMethods = [
@@ -15,12 +16,19 @@ const contactMethods = [
     label: "Email",
     value: siteConfig.email,
     href: `mailto:${siteConfig.email}`,
-    description: "Best for professional inquiries and collaborations.",
+    description: "Best for professional inquiries, collaborations, and opportunities.",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: siteConfig.phone,
+    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
+    description: "Available for calls during business hours (PKT, UTC+5).",
   },
   {
     icon: Github,
     label: "GitHub",
-    value: "View Profile",
+    value: "@AbdulHaseebGH",
     href: siteConfig.github,
     description: "Explore my open-source projects and contributions.",
     external: true,
@@ -42,10 +50,15 @@ export default function ContactPage() {
       <SectionHeading
         title="Contact"
         subtitle="Interested in collaborating, discussing research, or exploring opportunities? I'd love to hear from you."
-        className="mb-12"
+        className="mb-4"
       />
+      <FadeIn>
+        <p className="mb-12 text-sm text-muted-foreground">
+          {siteConfig.location} · {siteConfig.identity.join(" · ")}
+        </p>
+      </FadeIn>
 
-      <div className="grid gap-6 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2">
         {contactMethods.map((method, i) => {
           const Icon = method.icon;
           const content = (
@@ -76,7 +89,7 @@ export default function ContactPage() {
                   href={method.href}
                   target={method.external ? "_blank" : undefined}
                   rel={method.external ? "noopener noreferrer" : undefined}
-                  className="block"
+                  className="block h-full"
                 >
                   {content}
                 </a>
@@ -87,16 +100,20 @@ export default function ContactPage() {
       </div>
 
       <FadeIn className="mt-16">
-        <div className="rounded-lg border border-border bg-card/50 p-8">
+        <div className="rounded-lg border border-border bg-card/50 p-8 text-center">
           <h3 className="text-lg font-semibold">Send a Message</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            For now, please reach out via email. A contact form will be added in
-            a future update.
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+            Reach out via email or phone. A contact form will be added in a
+            future update.
           </p>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             <ButtonLink href={`mailto:${siteConfig.email}`}>
               <Mail className="h-4 w-4" />
               {siteConfig.email}
+            </ButtonLink>
+            <ButtonLink href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} variant="secondary">
+              <Phone className="h-4 w-4" />
+              {siteConfig.phone}
             </ButtonLink>
           </div>
         </div>

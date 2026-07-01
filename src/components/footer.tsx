@@ -14,6 +14,9 @@ export function Footer() {
             <p className="mt-1 text-sm text-muted-foreground">
               {siteConfig.identity.join(" · ")}
             </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {siteConfig.location}
+            </p>
           </div>
 
           <div className="flex items-center gap-4">

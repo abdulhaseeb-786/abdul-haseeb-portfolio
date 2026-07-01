@@ -6,7 +6,7 @@ import { research } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research contributions by Abdul Haseeb Ahmed in machine learning, graph neural networks, computer vision, and NLP.",
+    "Research contributions by Abdul Haseeb Ahmed in PEFT, graph contrastive learning, computer vision, and NLP at FAST-NUCES.",
 };
 
 export default function ResearchPage() {
@@ -14,7 +14,7 @@ export default function ResearchPage() {
     <section className="section-padding container-max py-16 sm:py-24">
       <SectionHeading
         title="Research"
-        subtitle="Exploring novel approaches in parameter-efficient fine-tuning, graph contrastive learning, computer vision, and low-resource NLP."
+        subtitle="Exploring parameter-efficient fine-tuning, graph contrastive learning, edge computer vision, and low-resource NLP at FAST-NUCES."
         className="mb-12"
       />
 
@@ -27,16 +27,18 @@ export default function ResearchPage() {
               tags={item.tags}
               year={item.year}
               status={item.status}
+              institution={item.institution}
+              highlight={item.highlight}
             />
           </FadeIn>
         ))}
       </div>
 
       <FadeIn className="mt-16 rounded-lg border border-border bg-card/50 p-8 text-center">
-        <h3 className="text-lg font-semibold">More Research Coming Soon</h3>
+        <h3 className="text-lg font-semibold">Publications Coming Soon</h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          Publications, preprints, and detailed research pages will be added in
-          Phase 2 of the portfolio roadmap.
+          Detailed research pages, preprints, and publication links will be added
+          as projects progress toward publication.
         </p>
       </FadeIn>
     </section>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { siteConfig } from "@/lib/data";
+import { JsonLd } from "@/components/json-ld";
+import { getSiteUrl, siteConfig } from "@/lib/data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
@@ -25,7 +27,9 @@ export const metadata: Metadata = {
     "Abdul Haseeb Ahmed",
     "AI Engineer",
     "Software Engineer",
+    "FAST NUCES",
     "Machine Learning",
+    "Computer Vision",
     "Research",
     "Portfolio",
   ],
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: getSiteUrl(),
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
@@ -60,8 +64,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen font-sans`}
       >
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <JsonLd />
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>
